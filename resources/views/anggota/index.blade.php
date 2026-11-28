@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', 'Data Anggota')
+@section('content')
+<div class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;"><h1>Data Anggota</h1><a class="btn" href="{{ route('anggota.create') }}">Tambah Anggota</a></div><form method="GET" class="grid grid-2"><input name="q" value="{{ request('q') }}" placeholder="Cari nomor, nama, NIS/NIP, kelas"><button class="btn" type="submit">Cari</button></form></div>
+<div class="card"><table><tr><th>Nomor</th><th>Nama</th><th>Jenis</th><th>Kelas/Jurusan</th><th>Status</th><th>Aksi</th></tr>@forelse($anggota as $a)<tr><td>{{ $a->nomor_anggota }}</td><td>{{ $a->nama }}</td><td>{{ ucfirst($a->jenis_anggota) }}</td><td>{{ $a->kelas ?? '-' }} {{ $a->jurusan ?? '' }}</td><td><span class="badge {{ $a->status==='aktif' ? 'green' : 'red' }}">{{ $a->status }}</span></td><td class="actions"><a class="btn light" href="{{ route('anggota.show', $a) }}">Detail</a><a class="btn warning" href="{{ route('anggota.edit', $a) }}">Edit</a><form method="POST" action="{{ route('anggota.destroy', $a) }}" onsubmit="return confirm('Hapus anggota?')">@csrf @method('DELETE')<button class="btn danger">Hapus</button></form></td></tr>@empty<tr><td colspan="6">Data anggota belum tersedia.</td></tr>@endforelse</table>{{ $anggota->links() }}</div>
+@endsection

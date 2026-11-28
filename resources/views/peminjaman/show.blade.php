@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Detail Peminjaman')
+@section('content')
+<div class="card"><h1>Detail Peminjaman</h1><table><tr><th>Kode</th><td>{{ $peminjaman->kode_pinjam }}</td></tr><tr><th>Anggota</th><td>{{ $peminjaman->anggota->nama }}</td></tr><tr><th>Tanggal Pinjam</th><td>{{ $peminjaman->tanggal_pinjam->format('d-m-Y') }}</td></tr><tr><th>Jatuh Tempo</th><td>{{ $peminjaman->tanggal_jatuh_tempo->format('d-m-Y') }}</td></tr><tr><th>Status</th><td>{{ $peminjaman->status }}</td></tr></table><h3>Daftar Buku</h3><table><tr><th>Kode</th><th>Judul</th><th>Status</th></tr>@foreach($peminjaman->details as $d)<tr><td>{{ $d->buku->kode_buku }}</td><td>{{ $d->buku->judul }}</td><td>{{ $d->status }}</td></tr>@endforeach</table><p><a class="btn light" href="{{ route('peminjaman.index') }}">Kembali</a>@if(in_array($peminjaman->status, ['dipinjam','sebagian'])) <a class="btn" href="{{ route('pengembalian.create', ['peminjaman_id' => $peminjaman->id]) }}">Proses Pengembalian</a>@endif</p></div>
+@endsection
