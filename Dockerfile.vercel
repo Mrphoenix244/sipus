@@ -18,10 +18,22 @@ RUN npm run build
 # ==========================================
 FROM dunglas/frankenphp:1-php8.2-bookworm
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+# Install system CA certificates for secure TLS
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
     && update-ca-certificates \
     && rm -rf /var/lib/apt/lists/*
+
+# Install PHP extensions
 RUN install-php-extensions \
+    pdo_mysql \
+    mbstring \
+    bcmath \
+    exif \
+    gd \
+    intl \
+    zip \
+    opcache
 
 WORKDIR /app
 
